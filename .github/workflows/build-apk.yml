@@ -17,13 +17,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ThinMusic ZIP if present
-        run: |
-          if [ -f "ThinMusic-v5.zip" ]; then
-            unzip -o ThinMusic-v5.zip
-          elif ls ThinMusic-v5*.zip 1> /dev/null 2>&1; then
-            unzip -o ThinMusic-v5*.zip
-          fi
+      - name: Extract ThinMusic ZIP
+        run: unzip -o "ThinMusic-v5*.zip"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -58,20 +53,17 @@ jobs:
         with:
           tag_name: v5.0.${{ github.run_number }}
           name: ThinMusic v5.0.${{ github.run_number }}
-          body: "File **ThinMusic.apk** v5.0 siap diunduh."
+          body: "File **ThinMusic.apk** (OOBE Setup Wizard + Ad-Free YouTube Music + Liquid Glass UI) siap diunduh dan diinstal langsung di perangkat Android Anda."
           files: release_assets/ThinMusic.apk
 
       - name: Setup GitHub Pages
-        continue-on-error: true
         uses: actions/configure-pages@v4
 
       - name: Upload Web Download Artifact
-        continue-on-error: true
         uses: actions/upload-pages-artifact@v3
         with:
           path: web_dist
 
       - name: Deploy Web Download Page
         id: deployment
-        continue-on-error: true
         uses: actions/deploy-pages@v4
